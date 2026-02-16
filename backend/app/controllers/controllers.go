@@ -7,7 +7,6 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/gorilla/mux"
 	"github.com/murilosolino/api-rest-go/backend/app/helper"
 	"github.com/murilosolino/api-rest-go/backend/app/models"
 	"github.com/murilosolino/api-rest-go/backend/config/database"
@@ -28,8 +27,8 @@ func TodasPersonalidades(w http.ResponseWriter, r *http.Request) {
 }
 
 func BuscarPersonalidadePorId(w http.ResponseWriter, r *http.Request) {
-	vars := mux.Vars(r)
-	id, err := strconv.Atoi(vars["id"])
+	reqId := r.PathValue("id")
+	id, err := strconv.Atoi(reqId)
 	if err != nil {
 		panic(err.Error())
 	}
@@ -66,8 +65,8 @@ func CriaUmaNovaPersonalidade(w http.ResponseWriter, r *http.Request) {
 }
 
 func DeletePersonalidade(w http.ResponseWriter, r *http.Request) {
-	vars := mux.Vars(r)
-	id, err := strconv.Atoi(vars["id"])
+	reqId := r.PathValue("id")
+	id, err := strconv.Atoi(reqId)
 	if err != nil {
 		panic(err.Error())
 	}
@@ -93,8 +92,8 @@ func DeletePersonalidade(w http.ResponseWriter, r *http.Request) {
 }
 
 func EditaPersonalidade(w http.ResponseWriter, r *http.Request) {
-	vars := mux.Vars(r)
-	id, err := strconv.Atoi(vars["id"])
+	reqId := r.PathValue("id")
+	id, err := strconv.Atoi(reqId)
 	if err != nil {
 		panic(err.Error())
 	}

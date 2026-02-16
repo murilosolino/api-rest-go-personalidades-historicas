@@ -4,25 +4,22 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/gorilla/handlers"
-	"github.com/gorilla/mux"
 	"github.com/murilosolino/api-rest-go/backend/app/controllers"
 	"github.com/murilosolino/api-rest-go/backend/app/middleware"
 )
 
 func HandleRequest() {
-	r := mux.NewRouter()
-	r.Use(middleware.ContentTypeMiddleware)
+	r := http.NewServeMux()
 	r.HandleFunc("/", controllers.Home)
-	r.HandleFunc("/api/personalidades", controllers.TodasPersonalidades).Methods("GET")
-	r.HandleFunc("/api/personalidades/{id}", controllers.BuscarPersonalidadePorId).Methods("GET")
-	r.HandleFunc("/api/personalidades", controllers.CriaUmaNovaPersonalidade).Methods("POST")
-	r.HandleFunc("/api/personalidades/{id}", controllers.DeletePersonalidade).Methods("DELETE")
-	r.HandleFunc("/api/personalidades/{id}", controllers.EditaPersonalidade).Methods("PUT")
+	r.HandleFunc("GET /api/personalidades", controllers.TodasPersonalidades)
+	r.HandleFunc("GET /api/personalidades/{id}", controllers.BuscarPersonalidadePorId)
+	r.HandleFunc("POST /api/personalidades", controllers.CriaUmaNovaPersonalidade)
+	r.HandleFunc("DELETE /api/personalidades/{id}", controllers.DeletePersonalidade)
+	r.HandleFunc("PUT /api/personalidades/{id}", controllers.EditaPersonalidade)
 
-	headers := handlers.AllowedHeaders([]string{"X-Requested-With", "Content-Type", "Authorization"})
-	methods := handlers.AllowedMethods([]string{"GET"})
-	origins := handlers.AllowedOrigins([]string{"http://localhost:3000"})
+	var handler http.Handler = r
+	handler = middleware.ContentTypeMiddleware(handler)
+	handler = middleware.CORSMiddleware(handler)
 
-	log.Fatal(http.ListenAndServe(":8000", handlers.CORS(headers, methods, origins)(r)))
+	log.Fatal(http.ListenAndServe(":8000", handler))
 }
